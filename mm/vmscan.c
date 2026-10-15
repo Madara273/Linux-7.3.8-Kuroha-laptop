@@ -4866,6 +4866,7 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec 
 	child_lrugen = &child_lruvec->lrugen;
 	parent_lrugen = &parent_lruvec->lrugen;
 
+	/* Lockless promotion may leave folios outside the child's window. */
 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
 		long nr_pages = atomic_long_read(&child_lrugen->nr_pages[gen][type][zone]);
 
