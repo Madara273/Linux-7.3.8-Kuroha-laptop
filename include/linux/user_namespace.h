@@ -176,6 +176,8 @@ static inline struct user_namespace *to_user_ns(struct ns_common *ns)
 
 #ifdef CONFIG_USER_NS
 
+extern int unprivileged_userns_clone;
+
 static inline struct user_namespace *get_user_ns(struct user_namespace *ns)
 {
 	if (ns)
@@ -215,6 +217,8 @@ extern int uid_gid_map_sort(struct uid_gid_map *map);
 #endif /* CONFIG_KUNIT */
 
 #else
+
+#define unprivileged_userns_clone 0
 
 static inline struct user_namespace *get_user_ns(struct user_namespace *ns)
 {
