@@ -620,11 +620,6 @@ endmenu # "Entropy Source Configuration"
 config LRNG_DRNG_CHACHA20
 	tristate
 
-config LRNG_DRBG
-	tristate
-	depends on CRYPTO
-	select CRYPTO_DRBG_MENU
-
 config LRNG_DRNG_KCAPI
 	tristate
 	depends on CRYPTO
@@ -671,19 +666,9 @@ config LRNG_SWITCH_DRNG_CHACHA20
 	  Enable the ChaCha20-based DRNG. This DRNG implementation
 	  does not depend on the kernel crypto API presence.
 
-config LRNG_SWITCH_DRBG
-	tristate "SP800-90A support for the LRNG"
-	depends on !LRNG_DFLT_DRNG_DRBG
-	select LRNG_DRBG
-	help
-	  Enable the SP800-90A DRBG support for the LRNG. Once the
-	  module is loaded, output from /dev/random, /dev/urandom,
-	  getrandom(2), or get_random_bytes_full is provided by a DRBG.
-
 config LRNG_SWITCH_DRNG_KCAPI
 	tristate "Kernel Crypto API support for the LRNG"
 	depends on !LRNG_DFLT_DRNG_KCAPI
-	depends on !LRNG_SWITCH_DRBG
 	select LRNG_DRNG_KCAPI
 	help
 	  Enable the support for generic pseudo-random number
@@ -706,11 +691,6 @@ choice
 	config LRNG_DFLT_DRNG_CHACHA20
 		bool "ChaCha20-based DRNG"
 		select LRNG_DRNG_CHACHA20
-
-	config LRNG_DFLT_DRNG_DRBG
-		depends on RANDOM_DEFAULT_IMPL
-		bool "SP800-90A DRBG"
-		select LRNG_DRBG
 
 	config LRNG_DFLT_DRNG_KCAPI
 		depends on RANDOM_DEFAULT_IMPL
