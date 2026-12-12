@@ -15,7 +15,6 @@
 
 #include "lrng_drng_atomic.h"
 #include "lrng_drng_chacha20.h"
-#include "lrng_drng_drbg.h"
 #include "lrng_drng_kcapi.h"
 #include "lrng_drng_mgr.h"
 #include "lrng_es_aux.h"
@@ -56,8 +55,6 @@ const struct lrng_hash_cb *lrng_default_hash_cb = &lrng_sha_hash_cb;
 const struct lrng_drng_cb *lrng_default_drng_cb =
 #if defined(CONFIG_LRNG_DFLT_DRNG_CHACHA20)
 	&lrng_cc20_drng_cb;
-#elif defined(CONFIG_LRNG_DFLT_DRNG_DRBG)
-	&lrng_drbg_cb;
 #elif defined(CONFIG_LRNG_DFLT_DRNG_KCAPI)
 	&lrng_kcapi_drng_cb;
 #else
