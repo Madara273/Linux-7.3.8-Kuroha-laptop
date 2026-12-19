@@ -1211,6 +1211,22 @@ static struct msi_ec_conf CONF14 __initdata = {
 	},
 };
 
+static const char * const ALLOWED_FW_15[] __initconst = {
+	"17L5EMS1.115", // MSI Katana 17 B13UCRK (MS-17L5)
+	NULL
+};
+
+static struct msi_ec_conf CONF15 __initdata = {
+	.allowed_fw = ALLOWED_FW_15,
+	.charge_control = {
+		.address      = 0xd7,
+		.offset_start = 0x8a,
+		.offset_end   = 0x80,
+		.range_min    = 0x8a,
+		.range_max    = 0xe4,
+	},
+};
+
 static struct msi_ec_conf *CONFIGS[] __initdata = {
 	&CONF0,
 	&CONF1,
@@ -1227,6 +1243,7 @@ static struct msi_ec_conf *CONFIGS[] __initdata = {
 	&CONF12,
 	&CONF13,
 	&CONF14,
+	&CONF15,
 	NULL
 };
 
